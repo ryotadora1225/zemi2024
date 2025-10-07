@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>カードショップらっしー - 台東区のポケカ専門店</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* カスタムスタイル */
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Roboto:wght@700;900&display=swap');
+        
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #f8f9fa;
+        }
+        
+        h1, h2, h3, h4, h5, h6, .font-roboto {
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .hero-section {
+            height: 70vh;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        :root {
+            --pokemon-yellow: #FFCB05;
+            --pokemon-blue: #2A75BB;
+        }
+
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--pokemon-blue);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .image-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 66.66%; /* 3:2 aspect ratio */
+            background-color: #e9ecef;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-container img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .nav-link {
+             @apply text-gray-700 hover:text-[var(--pokemon-blue)] font-semibold transition duration-300;
+        }
+        
+        .btn-primary {
+            @apply bg-[var(--pokemon-yellow)] text-[var(--pokemon-blue)] font-bold py-2 px-6 rounded-full hover:bg-yellow-400 transition duration-300 shadow-md;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- ヘッダー -->
+    <header class="bg-white/90 backdrop-blur-md shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-3xl font-black text-[var(--pokemon-blue)] font-roboto tracking-tighter">
+                <span class="text-[var(--pokemon-yellow)]">ラッ</span>シー
+            </a>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#concept" class="nav-link">コンセプト</a>
+                <a href="#products" class="nav-link">取扱商品</a>
+                <a href="#gallery" class="nav-link">店内紹介</a>
+                <a href="#faq" class="nav-link">FAQ</a>
+                <a href="#info" class="nav-link">店舗情報</a>
+            </div>
+             <div class="md:hidden">
+                <button id="menu-btn" class="text-gray-800 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden px-6 pb-4 space-y-2">
+             <a href="#concept" class="block nav-link py-2">コンセプト</a>
+             <a href="#products" class="block nav-link py-2">取扱商品</a>
+             <a href="#gallery" class="block nav-link py-2">店内紹介</a>
+             <a href="#faq" class="block nav-link py-2">FAQ</a>
+             <a href="#info" class="block nav-link py-2">店舗情報</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- ヒーローセクション -->
+        <section id="hero-section" class="hero-section bg-gray-300 flex items-center justify-center text-center text-white relative">
+             <div class="absolute inset-0 bg-black/50"></div>
+             <div id="hero-image-container" class="absolute inset-0 flex items-center justify-center"></div>
+             <div class="relative z-10 p-4">
+                <h1 class="text-4xl md:text-6xl font-black mb-4 drop-shadow-lg text-white">
+                   <span class="text-[var(--pokemon-yellow)]">君の『好き』が、</span>宝物になる場所。
+                </h1>
+                <p class="text-lg md:text-2xl drop-shadow-md">台東区のポケモンカード専門店「らっしー」</p>
+            </div>
+        </section>
+
+        <!-- コンセプトセクション -->
+        <section id="concept" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="md:flex md:items-center md:space-x-12">
+                    <div class="md:w-1/2 mb-8 md:mb-0">
+                        <div id="concept-image-container" class="image-container shadow-xl rounded-lg"></div>
+                    </div>
+                    <div class="md:w-1/2">
+                        <h2 class="text-3xl font-bold text-[var(--pokemon-blue)] mb-4">すべてのポケカファンが繋がる場所</h2>
+                        <p class="text-gray-600 leading-relaxed mb-4">
+                            初心者からコレクターまで、誰もが安心して楽しめる空間を提供するポケモンカード専門店です。
+                            最新パックから希少なコレクターズカードまで、幅広い品揃えと公正な価格が自慢。対戦スペースも完備し、カードを通じた新たな出会いが生まれる場所を目指しています。
+                        </p>
+                        <p class="text-gray-600 leading-relaxed">
+                           デッキの相談からカードの査定まで、専門知識豊富なスタッフがあなたのポケカライフを全力でサポートします。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 商品セクション -->
+        <section id="products" class="py-20">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center text-[var(--pokemon-blue)] mb-2">取扱商品</h2>
+                <p class="text-center text-gray-600 mb-12">あなたの探しているカードがきっと見つかる</p>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- 商品1 -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition duration-300">
+                        <div id="product1-image-container" class="image-container"></div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">最新拡張パック</h3>
+                            <p class="text-gray-600">話題の最新カードを手に入れよう！新環境の主役になるカードがここにあるかも？パック開封のドキドキ感を、ぜひ当店で！</p>
+                        </div>
+                    </div>
+                    <!-- 商品2 -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition duration-300">
+                        <div id="product2-image-container" class="image-container"></div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">厳選オリパ</h3>
+                            <p class="text-gray-600">らっしー特製オリジナルパック！ハイレアリティカードや人気サポートが当たるチャンス。毎週末数量限定で販売します。</p>
+                        </div>
+                    </div>
+                    <!-- 商品3 -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition duration-300">
+                        <div id="product3-image-container" class="image-container"></div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">コレクター向けシングルカード</h3>
+                            <p class="text-gray-600">懐かしの旧裏面から人気イラストレーターのARまで。あなたのコレクションに足りない、あの1枚を見つけに来てください。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ギャラリーセクション -->
+        <section id="gallery" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center text-[var(--pokemon-blue)] mb-2">店内紹介</h2>
+                 <p class="text-center text-gray-600 mb-12">清潔で明るい、誰もが楽しめる空間</p>
+                <div class="grid md:grid-cols-3 gap-4 md:gap-8">
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div id="gallery1-image-container" class="image-container"></div>
+                         <div class="p-4"><p class="text-center font-semibold text-gray-700">デュエルスペース</p></div>
+                    </div>
+                     <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div id="gallery2-image-container" class="image-container"></div>
+                        <div class="p-4"><p class="text-center font-semibold text-gray-700">豊富な品揃えのショーケース</p></div>
+                    </div>
+                     <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div id="gallery3-image-container" class="image-container"></div>
+                        <div class="p-4"><p class="text-center font-semibold text-gray-700">週末のイベント風景</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQセクション -->
+        <section id="faq" class="py-20">
+            <div class="container mx-auto px-6 max-w-3xl">
+                <h2 class="text-3xl font-bold text-center text-[var(--pokemon-blue)] mb-12">よくあるご質問</h2>
+                <div class="space-y-4">
+                    <div class="bg-white rounded-lg shadow-md">
+                        <details class="p-6 cursor-pointer group">
+                            <summary class="font-semibold text-lg text-gray-800 flex justify-between items-center">
+                                <span>カードの買取はしていますか？</span>
+                                <span class="transform transition-transform duration-300 group-open:rotate-180">&#9660;</span>
+                            </summary>
+                            <p class="text-gray-600 mt-4">
+                                はい、1枚から丁寧に査定させていただきます。レアカードはもちろん、ノーマルカードも大歓迎です。査定は無料ですので、お気軽にお持ちください。
+                            </p>
+                        </details>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md">
+                        <details class="p-6 cursor-pointer group">
+                            <summary class="font-semibold text-lg text-gray-800 flex justify-between items-center">
+                                <span>対戦スペースの利用方法を教えてください。</span>
+                                <span class="transform transition-transform duration-300 group-open:rotate-180">&#9660;</span>
+                            </summary>
+                            <p class="text-gray-600 mt-4">
+                                当店で商品をご購入いただいたお客様は無料でご利用いただけます。イベント開催時など、一部ご利用いただけない時間帯もございますので、店内の告知やSNSをご確認ください。
+                            </p>
+                        </details>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md">
+                         <details class="p-6 cursor-pointer group">
+                            <summary class="font-semibold text-lg text-gray-800 flex justify-between items-center">
+                                <span>初心者でも大丈夫ですか？</span>
+                                <span class="transform transition-transform duration-300 group-open:rotate-180">&#9660;</span>
+                            </summary>
+                            <p class="text-gray-600 mt-4">
+                                もちろんです！スタッフがルールやデッキの作り方など、丁寧にご説明します。初心者向けのスタートデッキも多数ご用意しておりますので、手ぶらで来ても楽しめます。
+                            </p>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 店舗情報セクション -->
+        <section id="info" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center text-[var(--pokemon-blue)] mb-12">店舗情報</h2>
+                <div class="md:flex md:space-x-12 bg-white p-8 rounded-lg shadow-lg">
+                    <div class="md:w-1/2 mb-8 md:mb-0">
+                        <ul class="space-y-4 text-gray-700">
+                            <li class="flex items-start"><span class="font-semibold w-28">店舗名</span><span>カードショップらっしー</span></li>
+                            <li class="flex items-start"><span class="font-semibold w-28">住所</span><span>東京都台東区上野3-3-3 (サンプル)</span></li>
+                            <li class="flex items-start"><span class="font-semibold w-28">電話番号</span><span>03-9876-5432 (サンプル)</span></li>
+                            <li class="flex items-start"><span class="font-semibold w-28">営業時間</span><span>平日 13:00 - 21:00 / 土日祝 11:00 - 21:00</span></li>
+                            <li class="flex items-start"><span class="font-semibold w-28">定休日</span><span>年中無休</span></li>
+                            <li class="flex items-start"><span class="font-semibold w-28">アクセス</span><span>JR「御徒町」駅 南口より徒歩5分</span></li>
+                        </ul>
+                    </div>
+                    <div class="md:w-1/2">
+                        <div class="aspect-w-16 aspect-h-9 rounded-lg overflow-hidden shadow-md">
+                           <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3239.998495475176!2d139.7723835152595!3d35.7017289801895!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188e9cd404a91b%3A0x86194a2fbf963f45!2z5b6p5bSO55u4!5e0!3m2!1sja!2sjp!4v1684300000000!5m2!1sja!2sjp" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- フッター -->
+    <footer class="bg-[var(--pokemon-blue)] text-white py-6">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; <span id="copyright-year"></span> カードショップらっしー All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // ハンバーガーメニュー
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // コピーライトの年を動的に設定
+            document.getElementById('copyright-year').textContent = new Date().getFullYear();
+
+            // 画像を逐次生成
+            const imagesToGenerate = [
+                { 
+                    containerId: 'hero-image-container', 
+                    prompt: 'A vibrant and dynamic scene inside a modern Pokemon card shop in Japan. Sunlight streams in, illuminating showcases filled with colorful cards. People are happily browsing and playing. The atmosphere is exciting and welcoming. Anime style, wide angle.', 
+                    alt: 'ポケモンカード専門店「らっしー」の活気ある店内',
+                    isBackground: true
+                },
+                { 
+                    containerId: 'concept-image-container', 
+                    prompt: 'A friendly Japanese shopkeeper in his 30s is showing a rare Pokemon card to a young customer. Both are smiling. The shop is bright, clean, and filled with Pokemon merchandise. Warm, heartwarming illustration.', 
+                    alt: 'お客様にカードを説明する店員' 
+                },
+                { 
+                    containerId: 'product1-image-container', 
+                    prompt: 'A dynamic shot of the latest Pokemon TCG booster box and several booster packs scattered around it. The artwork on the box is prominent. The background is slightly blurred, focusing on the product. Photorealistic, high detail.', 
+                    alt: '最新のポケモンカード拡張パック' 
+                },
+                { 
+                    containerId: 'product2-image-container', 
+                    prompt: 'A stylish, custom-designed Pokemon card "original pack" (Oripa). The packaging is sleek and mysterious, with the shop\'s logo "らっしー" on it. Several rare, holographic cards are fanned out behind it, hinting at the contents. Photorealistic, dramatic lighting.', 
+                    alt: '当店特製のオリジナルパック' 
+                },
+                { 
+                    containerId: 'product3-image-container', 
+                    prompt: 'A close-up photo of a vintage, rare Charizard Pokemon card in a protective sleeve. The holographic pattern shines under a soft light. The focus is on the card\'s artwork and texture. Collector\'s item, macro photography.', 
+                    alt: '希少なリザードンのコレクターズカード' 
+                },
+                { 
+                    containerId: 'gallery1-image-container', 
+                    prompt: 'A wide shot of the interior of a bright and modern Pokemon card shop. Rows of neatly organized single cards are on display walls. In the center, there is a clean, wooden play area where young people are enjoying card games. Welcoming and clean atmosphere.', 
+                    alt: 'プレイヤーで賑わうデュエルスペース' 
+                },
+                { 
+                    containerId: 'gallery2-image-container', 
+                    prompt: 'A close-up shot of a brightly lit glass display case in a card shop. Inside, extremely rare and valuable Pokemon cards are beautifully arranged on stands. Museum quality display, secure and professional.', 
+                    alt: '高額カードが並ぶショーケース' 
+                },
+                { 
+                    containerId: 'gallery3-image-container', 
+                    prompt: 'A photo capturing the exciting atmosphere of a Pokemon card tournament in a shop. Players of various ages are focused on their matches. The background shows spectators watching intently. A sense of community and friendly competition.', 
+                    alt: 'カード大会のイベント風景' 
+                },
+            ];
+
+            const showLoader = (container) => {
+                const loader = document.createElement('div');
+                loader.className = 'loader';
+                container.appendChild(loader);
+            };
+
+            const hideLoader = (container) => {
+                const loader = container.querySelector('.loader');
+                if (loader) {
+                    container.removeChild(loader);
+                }
+            };
+            
+            const generateImage = async (prompt) => {
+                 try {
+                    const apiKey = ""; // APIキーは空のままにします
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${apiKey}`;
+
+                    const payload = {
+                        instances: [{ prompt: prompt }],
+                        parameters: { "sampleCount": 1 }
+                    };
+
+                    // 指数バックオフ付きリトライ
+                    let response;
+                    let attempts = 0;
+                    const maxAttempts = 5;
+                    let delay = 1000;
+
+                    while (attempts < maxAttempts) {
+                        try {
+                            response = await fetch(apiUrl, {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify(payload)
+                            });
+
+                            if (response.ok) {
+                                break; // 成功
+                            } else if (response.status === 429 || response.status >= 500) {
+                                // 429 Too Many Requests またはサーバーエラーの場合リトライ
+                                console.warn(`Request failed with status ${response.status}. Retrying in ${delay}ms...`);
+                                await new Promise(resolve => setTimeout(resolve, delay));
+                                delay *= 2; // バックオフ時間を増やす
+                                attempts++;
+                            } else {
+                                // その他のクライアントエラーはリトライしない
+                                throw new Error(`API request failed with status ${response.status}`);
+                            }
+                        } catch (error) {
+                             // ネットワークエラーなどの場合リトライ
+                            console.warn(`Fetch error: ${error.message}. Retrying in ${delay}ms...`);
+                            await new Promise(resolve => setTimeout(resolve, delay));
+                            delay *= 2;
+                            attempts++;
+                             if (attempts >= maxAttempts) throw error;
+                        }
+                    }
+                    
+                    if (!response || !response.ok) {
+                        throw new Error(`API request failed after ${maxAttempts} attempts.`);
+                    }
+
+                    const result = await response.json();
+                    if (result.predictions && result.predictions.length > 0 && result.predictions[0].bytesBase64Encoded) {
+                        return `data:image/png;base64,${result.predictions[0].bytesBase64Encoded}`;
+                    } else {
+                        console.error("No image data in API response:", result);
+                        return null;
+                    }
+                } catch (error) {
+                    console.error('Error generating image:', error);
+                    return null;
+                }
+            };
+
+
+            const processImagesSequentially = async () => {
+                for (const imageInfo of imagesToGenerate) {
+                    const container = document.getElementById(imageInfo.containerId);
+                    if (container) {
+                        showLoader(container);
+                        const imageUrl = await generateImage(imageInfo.prompt);
+                        hideLoader(container);
+                        
+                        if (imageUrl) {
+                            if(imageInfo.isBackground) {
+                                const heroSection = document.getElementById('hero-section');
+                                heroSection.style.backgroundImage = `url(${imageUrl})`;
+                            } else {
+                                const img = document.createElement('img');
+                                img.src = imageUrl;
+                                img.alt = imageInfo.alt;
+                                img.classList.add('fade-in'); // for potential fade-in animation
+                                container.appendChild(img);
+                            }
+                        } else {
+                            // Display a placeholder on error
+                            container.innerHTML = `<div class="w-full h-full bg-gray-200 flex items-center justify-center text-gray-500">画像表示エラー</div>`;
+                        }
+                    }
+                }
+            };
+
+            processImagesSequentially();
+        });
+    </script>
+</body>
+</html>
